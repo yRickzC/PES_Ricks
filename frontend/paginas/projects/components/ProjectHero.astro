@@ -43,7 +43,9 @@ const scenery = projectHeroLayers.map((layer) => {
   </div>
   <div class="project-hero-content">
     <div class="project-hero-orbit" data-expanded={projectCategories.length > 7 ? "true" : undefined}>
-      <SiteImage class="project-hero-logo" data-project-reveal src="/images/Rick_Logo_Transparent.webp" alt="" width={192} widths={[128, 192, 384]} sizes="(max-width: 760px) 122px, 146px" loading="eager" decoding="async" />
+      <div class="project-hero-logo" data-project-reveal>
+        <SiteImage src="/images/Rick_Logo_Transparent.webp" alt="" width={192} widths={[128, 192, 384]} sizes="(max-width: 760px) 122px, 146px" loading="eager" decoding="async" />
+      </div>
       <nav class="project-categories" aria-label={copy.projectCategoriesLabel}>
         {projectCategories.map((category, index) => {
           const angle = -Math.PI / 2 + index * Math.PI * 2 / projectCategories.length;

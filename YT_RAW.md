@@ -285,3 +285,5 @@ Graphify final desta implementação: AST local com 686 nós/1.616 relações, 3
 2026-11-16 — Revisão de CLS encontrou o menu mobile mudando de geometria somente após a chegada do módulo. Estado recolhido antecipado por script inline, reutilizando CSS/controlador e preservando fallback sem JavaScript. Diff e Graphify AST conferidos; sem navegador, testes, build ou nova medição. A causa do CLS publicado continua sem confirmação pelo trecho recebido.
 
 2026-11-16 — FFmpeg criou 65 variantes WebP desktop lossless e 238 variantes mobile otimizadas para as imagens raster do site; SiteImage e fundos/capas selecionam versões responsivas. FFprobe conferiu os 303 arquivos e Graphify foi atualizado localmente.
+
+2026-11-26 — Corrigida a logo pequena e deslocada no Hero de Projetos após a adoção de imagens responsivas. A grade volta a controlar o tamanho e o centro da logo. Diff revisado e Graphify AST atualizado. Validação visual pendente.

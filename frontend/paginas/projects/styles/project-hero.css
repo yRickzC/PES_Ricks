@@ -76,7 +76,9 @@
   aspect-ratio: 1;
   margin: 0 auto 24px;
 }
-.project-hero-logo { display: block; width: 35%; max-width: 146px; height: auto; }
+.project-hero-logo { width: 35%; max-width: 146px; }
+.project-hero-logo picture { display: block; }
+.project-hero-logo img { display: block; width: 100%; height: auto; }
 .project-hero-content h1 {
   margin: 0;
   font-size: clamp(2.25rem, 4vw, 3.75rem);
