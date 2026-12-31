@@ -1,17 +1,63 @@
 ---
-import ContentEmptyState from "../../../../components/site/ContentEmptyState.astro";
+import SiteImage from "../../../../components/site/SiteImage.astro";
 import type { BlogCopy } from "../../data/explore-copy";
 interface Props { copy: BlogCopy; hasPosts: boolean; hidden: boolean }
 const { copy, hasPosts, hidden } = Astro.props;
 ---
-<ContentEmptyState
-  class="blog-explore-empty"
-  data-blog-empty
-  hidden={hidden}
-  title={hasPosts ? copy.emptyTitle : copy.unpublishedTitle}
-  hint={hasPosts ? copy.emptyHint : undefined}
-  dogAlt={hasPosts ? copy.dogAlt : ""}
-  dogSrc={hasPosts ? undefined : "/images/Dog_Sad.webp"}
->
+<div class="blog-explore-empty" data-blog-empty hidden={hidden}>
+  <div class="blog-empty-mascot">
+    <SiteImage
+      src={hasPosts ? "/images/Blog_Result_Dog.webp" : "/images/Dog_Sad.webp"}
+      alt={hasPosts ? copy.dogAlt : ""}
+      width={240}
+      widths={[180, 240, 480]}
+      sizes="(max-width: 700px) 170px, 220px"
+      decoding="async"
+    />
+  </div>
+  <h3>{hasPosts ? copy.emptyTitle : copy.unpublishedTitle}</h3>
+  {hasPosts && copy.emptyHint && <p>{copy.emptyHint}</p>}
   {hasPosts && <button type="button" class="blog-explore-clear" data-blog-clear>{copy.clear}</button>}
-</ContentEmptyState>
+</div>
+
+<style>
+  .blog-explore-empty {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 56px 16px 96px;
+    text-align: center;
+  }
+
+  .blog-empty-mascot {
+    width: min(100%, 220px);
+    margin: 0 auto 24px;
+  }
+
+  .blog-empty-mascot :global(picture),
+  .blog-empty-mascot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+    font-weight: 500;
+    letter-spacing: -.025em;
+  }
+
+  p {
+    max-width: 36ch;
+    margin: 16px 0 18px;
+    color: var(--color-text-secondary);
+    font-size: .9375rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 700px) {
+    .blog-explore-empty { padding-block: 40px 64px; }
+    .blog-empty-mascot { width: min(100%, 170px); }
+  }
+</style>

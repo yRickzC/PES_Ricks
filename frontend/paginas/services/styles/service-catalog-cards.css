@@ -95,13 +95,19 @@ a.service-catalog-card:active { --service-card-depth: 2px; }
 .service-catalog-panel h3 + .service-catalog-cards { margin-top: 28px; }
 
 .service-catalog-preview-pending {
+  grid-template-columns: minmax(0, 1fr);
   aspect-ratio: auto;
   min-height: 240px;
   padding: 24px;
 }
 
+.service-catalog-preview-pending > picture {
+  width: 100%;
+}
+
 .service-catalog-preview-pending img {
   display: block;
+  margin-inline: auto;
   width: min(100%, 220px);
   height: auto;
   max-height: 220px;
